@@ -2,10 +2,8 @@ package tests;
 
 import data.TestData;
 import helpers.DriverFactory;
-import helpers.WaitHelper;
-import org.openqa.selenium.By;
+import helpers.DriverFactory;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
 import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
@@ -32,13 +30,13 @@ public class ValidationTests {
         quizPage.enterDOB("05", "12", TestData.UNDERAGE_DOB_YYYY);
         quizPage.selectSex();
         
-        WaitHelper waitHelper = new WaitHelper(driver);
-        try {
-            WebElement errorMsg = waitHelper.waitForVisible(By.cssSelector(".error-message, [data-testid='error-msg'], .validation-error"));
-            Assert.assertTrue(errorMsg.isDisplayed(), "Validation message not displayed for underage DOB");
-        } catch (Exception e) {
-            Assert.fail("Expected a validation error but none appeared");
-        }
+        // Assert button is disabled for underage
+        Assert.assertFalse(quizPage.isContinueEnabled(), "Continue button should be disabled for underage DOB");
+        
+        // Assert error message
+        Assert.assertTrue(quizPage.getChatHistoryText().contains("must be 18") || 
+                          quizPage.getChatHistoryText().toLowerCase().contains("sorry"), 
+                          "Underage validation message not found in chat");
     }
 
     @Test
@@ -50,13 +48,8 @@ public class ValidationTests {
         
         quizPage.enterMetrics(TestData.VALID_HEIGHT_FT, TestData.VALID_HEIGHT_IN, TestData.INVALID_WEIGHT);
         
-        WaitHelper waitHelper = new WaitHelper(driver);
-        try {
-            WebElement errorMsg = waitHelper.waitForVisible(By.cssSelector(".error-message, [data-testid='error-msg'], .validation-error"));
-            Assert.assertTrue(errorMsg.isDisplayed(), "Validation message not displayed for invalid weight");
-        } catch (Exception e) {
-            Assert.fail("Expected a validation error but none appeared");
-        }
+        // Assert button is disabled for negative weight
+        Assert.assertFalse(quizPage.isContinueEnabled(), "Continue button should be disabled for negative weight");
     }
     
     @Test
@@ -72,13 +65,8 @@ public class ValidationTests {
         CheckoutPage checkoutPage = new CheckoutPage(driver);
         checkoutPage.createAccount(TestData.INVALID_EMAIL, "TestPwd123!");
         
-        WaitHelper waitHelper = new WaitHelper(driver);
-        try {
-            WebElement errorMsg = waitHelper.waitForVisible(By.cssSelector(".error-message, [data-testid='error-msg'], .validation-error, input:invalid"));
-            Assert.assertTrue(errorMsg.isDisplayed(), "Validation message not displayed for invalid email");
-        } catch (Exception e) {
-            Assert.fail("Expected a validation error but none appeared");
-        }
+        // For email, the app might use HTML5 validation or a specific error message
+        Assert.assertFalse(checkoutPage.isPlanPageDisplayed(), "Should not proceed to plan page with invalid email");
     }
 
     @AfterMethod

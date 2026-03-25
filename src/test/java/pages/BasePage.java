@@ -40,6 +40,8 @@ public class BasePage {
             element.sendKeys(String.valueOf(c));
             try { Thread.sleep(50); } catch (InterruptedException e) { Thread.currentThread().interrupt(); }
         }
+        // Hint: Tab out to trigger React blur/change events
+        element.sendKeys(Keys.TAB);
     }
     
     protected String getText(By locator) {

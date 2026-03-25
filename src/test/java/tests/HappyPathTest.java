@@ -36,15 +36,22 @@ public class HappyPathTest {
 
         // 2. Phase 1: Intake
         quizPage.selectState("Texas");
+        quizPage.clickContinue();
+        
         quizPage.enterDOB(TestData.VALID_DOB_MM, TestData.VALID_DOB_DD, TestData.VALID_DOB_YYYY);
         quizPage.selectSex();
+        quizPage.clickContinue();
+        
         quizPage.enterMetrics(TestData.VALID_HEIGHT_FT, TestData.VALID_HEIGHT_IN, TestData.VALID_WEIGHT);
+        quizPage.clickContinue();
 
         // 3. Phase 2: Goal
         quizPage.selectGoal();
+        quizPage.clickContinue();
 
         // 4. Phase 3: Experience & Checkout
         quizPage.selectExperienceFirstTime();
+        quizPage.clickContinue();
         
         String email = TestDataGenerator.generateRandomEmail();
         checkoutPage.createAccount(email, "TestPwd123!");

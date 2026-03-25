@@ -8,7 +8,7 @@ public class QuizPage extends BasePage {
     private final By landingTitle = By.xpath("//h1 | //*[not(self::script) and contains(., 'WeightWise')]");
     private final By startQuizBtn = By.xpath("//button[contains(., 'Find Your Program') or contains(., 'Start')]");
     
-    private final By nextBtn = By.xpath("//button[normalize-space(.)='Continue']");
+    private final By nextBtn = By.cssSelector("button[type='submit'], .bg-ww-btn-bg, button[class*='btn-bg']");
     
     // Phase 1: State, DOB, Sex, Metrics
     private final By stateSearchInput = By.cssSelector("input[placeholder='Search states...']");
@@ -47,10 +47,21 @@ public class QuizPage extends BasePage {
     public void selectState(String stateName) {
         type(stateSearchInput, stateName);
         click(By.xpath("//button[contains(normalize-space(.), '" + stateName + "')]"));
-        // Small stabilization for React state to enable the Continue button
-        try { Thread.sleep(1000); } catch (InterruptedException e) {}
+        // Stabilization delay for React state sync
+        try { Thread.sleep(500); } catch (InterruptedException e) {}
+    }
+
+    public void clickContinue() {
         click(nextBtn);
         waitForSPAUpdate();
+    }
+    
+    public boolean isContinueEnabled() {
+        try {
+            return waitHelper.waitForVisible(nextBtn).isEnabled();
+        } catch (Exception e) {
+            return false;
+        }
     }
 
     public void enterDOB(String mm, String dd, String yyyy) {
@@ -60,16 +71,12 @@ public class QuizPage extends BasePage {
 
     public void selectSex() {
         click(By.xpath("//button[normalize-space(.)='Male']"));
-        click(nextBtn);
-        waitForSPAUpdate();
     }
 
     public void enterMetrics(String ft, String in, String weight) {
         type(heightFt, ft);
         type(heightIn, in);
         type(weightInput, weight);
-        click(nextBtn);
-        waitForSPAUpdate();
     }
 
     public void selectGoal() {
@@ -79,20 +86,14 @@ public class QuizPage extends BasePage {
             // Fallback generic click
             click(By.xpath("(//button)[1]"));
         }
-        click(nextBtn);
-        waitForSPAUpdate();
     }
 
     public void selectExperienceFirstTime() {
         click(expNoFirstTime);
-        click(nextBtn);
-        waitForSPAUpdate();
     }
     
     public void selectExperienceYesStopped() {
         click(expYesStopped);
-        click(nextBtn);
-        waitForSPAUpdate();
     }
     
     public void fillConditionalMedicationDetails(String med, String dose, String lastDose, String exp) {

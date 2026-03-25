@@ -22,10 +22,14 @@ public class ConditionalFlowTest {
         // Navigation up to Phase 3
         quizPage.clickStartQuiz();
         quizPage.selectState("Texas");
+        quizPage.clickContinue();
         quizPage.enterDOB(TestData.VALID_DOB_MM, TestData.VALID_DOB_DD, TestData.VALID_DOB_YYYY);
         quizPage.selectSex();
+        quizPage.clickContinue();
         quizPage.enterMetrics(TestData.VALID_HEIGHT_FT, TestData.VALID_HEIGHT_IN, TestData.VALID_WEIGHT);
+        quizPage.clickContinue();
         quizPage.selectGoal();
+        quizPage.clickContinue();
     }
 
     @Test

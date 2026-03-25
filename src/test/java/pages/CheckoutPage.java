@@ -27,6 +27,9 @@ public class CheckoutPage extends BasePage {
         if (isDisplayed(passwordInput)) {
             type(passwordInput, password);
         }
+    }
+
+    public void clickCreateAccount() {
         click(createAccountBtn);
         waitForSPAUpdate();
     }
@@ -35,8 +38,15 @@ public class CheckoutPage extends BasePage {
         if (isDisplayed(planOption)) {
             click(planOption);
         }
+    }
+
+    public void clickSelectPlan() {
         click(selectPlanBtn);
         waitForSPAUpdate();
+    }
+
+    public boolean isPlanPageDisplayed() {
+        return isDisplayed(planOption) || isDisplayed(selectPlanBtn);
     }
     
     public void enterStripeDetails(String cardNumber, String expiry, String cvc) {
